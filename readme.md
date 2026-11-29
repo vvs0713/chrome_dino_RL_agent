@@ -67,6 +67,24 @@ A batch of size `B` is effectively `B/4` samples per time interval × `B/16` sam
 
 The agent is trained from scratch using a custom Double DQN loop with NoisyNet exploration. Training is decoupled from inference: `train.py` runs episodes, fills the replay buffer, and periodically evaluates the greedy policy on clean (noise-free) test games.
 
+### Hyperparameters
+
+| Parameter | Value | Notes |
+|---|---|---|
+| **Algorithm** | NoisyDQN (factorized Gaussian noise) | Fortunato et al., 2017 |
+| **Network** | 2-branch MLP: `8→64`, `6→64`, concat `128→256→256→128→4` | All hidden layers are `NoisyLinear` + `LeakyReLU` |
+| **Noise `std_init`** | `0.5` | Same value for every `NoisyLinear` layer |
+| **Discount factor `γ`** | `0.99` | Standard for long-horizon control |
+| **Learning rate** | `5e-4` | Adam optimizer |
+| **Adam `β₁`, `β₂`** | `0.9`, `0.999` | PyTorch defaults |
+| **Adam `ε`** | `1e-8` | PyTorch default |
+| **Loss** | Huber (smooth L1), `δ = 1.0` | `torch.nn.SmoothL1Loss()` |
+| **Replay buffer size** | `100_000` transitions | Circular buffer, uniform sampling |
+| **Batch size** | `1024` | |
+| **Target network sync** | Every episode (hard) | No soft update (`τ`) used |
+| **Gradient clipping** | `max_norm = 10.0` | `torch.nn.utils.clip_grad_norm_` |
+| **Device** | CUDA if available, else CPU | `torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')` |
+
 #### Quick start
 
 ```bash
