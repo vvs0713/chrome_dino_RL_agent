@@ -1,7 +1,16 @@
 # Chrome Dino RL Agent — NoisyDQN
 
-A Deep Neural Network agent that plays the classic Chrome Dino (T-Rex Runner) game in real time.  
+<div align="center">
 
+![Python](https://shields.io)
+![PyTorch](https://shields.io)
+![Algorithm](https://shields.io)
+![OS](https://shields.io)
+![Browser](https://shields.io)
+
+</div>
+
+A Deep Neural Network agent that plays the classic Chrome Dino (T-Rex Runner) game in real time.  
 
 
 ![Демонстрация агента](./docs/dino_game.gif)
