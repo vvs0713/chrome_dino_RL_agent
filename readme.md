@@ -69,21 +69,21 @@ The agent is trained from scratch using a custom Double DQN loop with NoisyNet e
 
 ### Hyperparameters
 
-| Parameter | Value | Notes |
-|---|---|---|
-| **Algorithm** | NoisyDQN (factorized Gaussian noise) | Fortunato et al., 2017 |
-| **Network** | 2-branch MLP: `8→64`, `6→64`, concat `128→256→256→128→4` | All hidden layers are `NoisyLinear` + `LeakyReLU` |
-| **Noise `std_init`** | `0.5` | Same value for every `NoisyLinear` layer |
-| **Discount factor `γ`** | `0.99` | Standard for long-horizon control |
-| **Learning rate** | `5e-4` | Adam optimizer |
-| **Adam `β₁`, `β₂`** | `0.9`, `0.999` | PyTorch defaults |
-| **Adam `ε`** | `1e-8` | PyTorch default |
-| **Loss** | Huber (smooth L1), `δ = 1.0` | `torch.nn.SmoothL1Loss()` |
-| **Replay buffer size** | `100_000` transitions | Circular buffer, uniform sampling |
-| **Batch size** | `1024` | |
-| **Target network sync** | Every episode (hard) | No soft update (`τ`) used |
-| **Gradient clipping** | `max_norm = 10.0` | `torch.nn.utils.clip_grad_norm_` |
-| **Device** | CUDA if available, else CPU | `torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')` |
+| # | Parameter | Value | Notes |
+|---|---|---|---|
+| 1 | **Algorithm** | NoisyDQN (factorized Gaussian noise) | Fortunato et al., 2017 |
+| 2 | **Network** | 2-branch MLP: `8→64`, `6→64`, concat `128→256→256→128→4` | All hidden layers are `NoisyLinear` + `LeakyReLU` |
+| 3 | **Noise `std_init`** | `0.5` | Same value for every `NoisyLinear` layer |
+| 4 | **Discount factor `γ`** | `0.99` | Standard for long-horizon control |
+| 5 | **Learning rate** | `5e-4` | Adam optimizer |
+| 6 | **Adam `β₁`, `β₂`** | `0.9`, `0.999` | PyTorch defaults |
+| 7 | **Adam `ε`** | `1e-8` | PyTorch default |
+| 8 | **Loss** | Huber (smooth L1), `δ = 1.0` | `torch.nn.SmoothL1Loss()` |
+| 9 | **Replay buffer size** | `100_000` transitions | Circular buffer, uniform sampling |
+| 10 | **Batch size** | `1024` | |
+| 11 | **Target network sync** | Every episode (hard) | No soft update (`τ`) used |
+| 12 | **Gradient clipping** | `max_norm = 10.0` | `torch.nn.utils.clip_grad_norm_` |
+| 13 | **Device** | CUDA if available, else CPU | `torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')` |
 
 #### Quick start
 
